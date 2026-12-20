@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+publish/
+.vs/
+.idea/
+*.user
+*.suo
+*.pfx
+*.key
+*.log
+.env*
+settings.json
+notification-state.json
+.credentials.json
+TestResults/
+docs/phase1-feasibility.md
+docs/test-report.md

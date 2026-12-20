@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{47ACF3C7-23AB-4B6B-8FF4-4596B77E726A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuotaMonitor.Core", "src\QuotaMonitor.Core\QuotaMonitor.Core.csproj", "{0D5FB343-49AA-4BFC-91AB-008BA81CE8FF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuotaMonitor.Providers", "src\QuotaMonitor.Providers\QuotaMonitor.Providers.csproj", "{060D4A29-9CF7-4421-9FCA-766806FC0480}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuotaMonitor.Desktop", "src\QuotaMonitor.Desktop\QuotaMonitor.Desktop.csproj", "{CA17BCCF-8C54-435D-8988-B5F658B691D7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{68880B12-889E-43B9-B7EC-30D46E0EB1D4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuotaMonitor.Tests", "tests\QuotaMonitor.Tests\QuotaMonitor.Tests.csproj", "{CD1726B3-7B93-44E7-9472-C933F449186D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0D5FB343-49AA-4BFC-91AB-008BA81CE8FF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D5FB343-49AA-4BFC-91AB-008BA81CE8FF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D5FB343-49AA-4BFC-91AB-008BA81CE8FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D5FB343-49AA-4BFC-91AB-008BA81CE8FF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{060D4A29-9CF7-4421-9FCA-766806FC0480}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{060D4A29-9CF7-4421-9FCA-766806FC0480}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{060D4A29-9CF7-4421-9FCA-766806FC0480}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{060D4A29-9CF7-4421-9FCA-766806FC0480}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CA17BCCF-8C54-435D-8988-B5F658B691D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA17BCCF-8C54-435D-8988-B5F658B691D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA17BCCF-8C54-435D-8988-B5F658B691D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA17BCCF-8C54-435D-8988-B5F658B691D7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD1726B3-7B93-44E7-9472-C933F449186D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD1726B3-7B93-44E7-9472-C933F449186D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD1726B3-7B93-44E7-9472-C933F449186D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD1726B3-7B93-44E7-9472-C933F449186D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0D5FB343-49AA-4BFC-91AB-008BA81CE8FF} = {47ACF3C7-23AB-4B6B-8FF4-4596B77E726A}
+		{060D4A29-9CF7-4421-9FCA-766806FC0480} = {47ACF3C7-23AB-4B6B-8FF4-4596B77E726A}
+		{CA17BCCF-8C54-435D-8988-B5F658B691D7} = {47ACF3C7-23AB-4B6B-8FF4-4596B77E726A}
+		{CD1726B3-7B93-44E7-9472-C933F449186D} = {68880B12-889E-43B9-B7EC-30D46E0EB1D4}
+	EndGlobalSection
+EndGlobal
