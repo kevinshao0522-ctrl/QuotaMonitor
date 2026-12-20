@@ -1,0 +1,40 @@
+name: Publish Windows v1.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.1.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.repository == 'kevinshao0522-ctrl/QuotaMonitor'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet test QuotaMonitor.sln -c Release
+      - run: dotnet publish src/QuotaMonitor.Desktop/QuotaMonitor.Desktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o dist
+      - name: Verify and publish single executable
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Get-Item dist/QuotaMonitor.exe
+          if ($exe.VersionInfo.ProductVersion -notlike '1.1.0*' -or @(Get-ChildItem dist -File).Count -ne 1) { throw 'Unexpected build output' }
+          $hash = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  QuotaMonitor.exe" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+          $notes = @'
+          Windows 10/11 x64 桌面额度小组件。下载 QuotaMonitor.exe 后直接运行，已包含 .NET 运行时，无需解压或另装 .NET。
+
+          Codex 和 Antigravity 需要本机已安装并登录相应 CLI。Claude Code 集成默认启用，会使用本机已有的 OAuth 登录凭据向 Anthropic 查询用量，可在设置中关闭。程序未做代码签名。SHA256SUMS.txt 提供文件校验值。
+          '@
+          gh release create v1.1.0 dist/QuotaMonitor.exe dist/SHA256SUMS.txt --target "$env:GITHUB_SHA" --title "QuotaMonitor v1.1.0 · Windows x64" --notes "$notes"
